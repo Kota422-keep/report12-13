@@ -22,7 +22,7 @@ int main(void)
 {
 	char str[100];
 	printf("文字列を入力：");
-	scanf("%s",str);
+	scanf("%99s",str);
 	
 	printf("逆にすると次のようになります \n");
 	put_rstring(str);
