@@ -25,12 +25,14 @@ bool contain_digit(const char str[])
             return true;
         }
     }
+    return false;
+
 }
 
-void del_digit(const char str[])
+void del_digit(char str[])
 {
     int i, j = 0;
-    for(int i = 0; str[i] != '\0'; i++){
+    for(i = 0; str[i] != '\0'; i++){
         if(str[i] < '0' || str[i] > '9'){
             str[j++] = str[i];   //数字でない場合はコピー
         }
@@ -45,7 +47,7 @@ int main(void)
 	scanf("%99s",str);
 
     int length = str_length(str);
-    printf("文字列の長さ：%s\n", length);
+    printf("文字列の長さ：%d\n", length);
 
 	printf("逆にすると次のようになります \n");
 	put_rstring(str);
