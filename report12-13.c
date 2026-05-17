@@ -40,6 +40,14 @@ void del_digit(char str[])
     str[j] = '\0';
 }
 
+void put_string(const char[], int no)
+{
+    //no回出力を繰り返す
+    for(int i = 0; i < no; i++){
+        printf("%s\n", str);
+    }
+}
+
 int main(void)
 {
 	char str[100];
@@ -58,6 +66,11 @@ int main(void)
         del_digit(str);
         printf("数字削除後の文字列：%s\n", str);
     }
+
+    int x;
+    printf("%sを繰り返す回数：");
+    scanf("%d", &x);
+    put_string(str, x);
 
 	return(0);
 }
