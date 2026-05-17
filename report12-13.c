@@ -18,6 +18,26 @@ void put_rstring(const char str[])
     putchar('\n');
 }
 
+bool contain_digit(const char str[])
+{
+    for(int i = 0; str[i] != '\0'; i++){
+        if(str[i] >= '0' && str[i] <= '9'){
+            return true;
+        }
+    }
+}
+
+void del_digit(const char str[])
+{
+    int i, j = 0;
+    for(int i = 0; str[i] != '\0'; i++){
+        if(str[i] < '0' || str[i] > '9'){
+            str[j++] = str[i];   //数字でない場合はコピー
+        }
+    }
+    str[j] = '\0';
+}
+
 int main(void)
 {
 	char str[100];
@@ -25,11 +45,17 @@ int main(void)
 	scanf("%99s",str);
 
     int length = str_length(str);
-    printf("文字列の長さ：%d\n", length);
-    
+    printf("文字列の長さ：%s\n", length);
+
 	printf("逆にすると次のようになります \n");
 	put_rstring(str);
 	putchar('\n');
+
+    if(contain_digit(str)){
+        printf("文字列に含まれる数字を削除します\n");
+        del_digit(str);
+        printf("数字削除後の文字列：%s\n", str);
+    }
 
 	return(0);
 }
