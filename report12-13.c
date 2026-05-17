@@ -24,6 +24,9 @@ int main(void)
 	printf("文字列を入力：");
 	scanf("%99s",str);
 	
+    int length = str_length(str);
+    printf("文字列の長さ：%d", length);
+    
 	printf("逆にすると次のようになります \n");
 	put_rstring(str);
 	putchar('\n');
