@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 /*---文字列の長さを返す関数---*/
 unsigned str_length(const char str[])
@@ -44,7 +45,8 @@ int main(void)
 {
 	char str[100];
 	printf("文字列を入力：");
-	scanf("%99s",str);
+	fgets(str, sizeof(str), stdin);
+    str[strcspn(str,"\n")] = '\0';
 
     int length = str_length(str);
     printf("文字列の長さ：%d\n", length);
